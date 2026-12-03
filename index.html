@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Captain Kirk — Command Center</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#141f31;--panel2:#1a2940;--line:#293951;--muted:#a8b6ca;--text:#f3f6fb;--accent:#77b7ff;--green:#83d6b0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#1c3556 0,transparent 34%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{max-width:1180px;margin:auto;padding:34px 22px 18px;display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap}
+.eyebrow{color:var(--accent);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700}h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.08;margin:6px 0}h2{font-size:1.12rem;margin:0 0 14px}p{margin:6px 0;color:var(--muted)}.status{border:1px solid #38604f;color:var(--green);border-radius:99px;padding:7px 12px;font-size:.85rem}
+main{max-width:1180px;margin:auto;padding:10px 22px 50px}.hero{background:linear-gradient(120deg,#1a2d48,#142033);border:1px solid var(--line);border-radius:22px;padding:25px;display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:center}.hero strong{color:#fff}.hero .quote{font-size:1.15rem;color:#dce9fa}.hero small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:17px}.card{grid-column:span 4;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}.wide{grid-column:span 8}.full{grid-column:1/-1}.card p{font-size:.94rem}.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.tag{font-size:.75rem;color:var(--accent);background:#203653;padding:4px 9px;border-radius:99px}
+ul{padding-left:20px;margin:8px 0;color:#d7e0ec}li{margin:6px 0}.task-entry{display:flex;gap:8px;margin-top:12px}.task-entry input{flex:1;min-width:0}input,textarea,button{font:inherit;border-radius:10px;border:1px solid var(--line);padding:10px 12px;background:#0e1828;color:var(--text)}button{cursor:pointer;background:#24476c;border-color:#38618c}button:hover{filter:brightness(1.15)}.task{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #25344a}.task:last-child{border:0}.task input{margin-top:5px;accent-color:#77b7ff}.task.done span{text-decoration:line-through;color:#8797ad}
+.links{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}.links a{color:#c7e2ff;text-decoration:none;border:1px solid #35506f;border-radius:10px;padding:8px 11px}.links a:hover{background:#1e3551}.note{font-size:.82rem;color:#92a2b8}.rule{padding:11px 0;border-bottom:1px solid #293951}.rule:last-child{border:0}footer{max-width:1180px;margin:auto;padding:0 22px 30px;color:#7f91a9;font-size:.82rem}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.card,.wide{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header><div><div class="eyebrow">Personal • School • Business</div><h1>Captain Kirk</h1><p>Your command center for getting things done.</p></div><div class="status">● Dashboard ready</div></header>
+<main>
+<section class="hero"><div><div class="eyebrow">Command center</div><h2 style="font-size:1.5rem;margin:8px 0">Good day, Captain.</h2><p class="quote">“Make it so.”</p><p>Keep your priorities visible, organize your week, and move one task forward at a time.</p></div><div><div class="tag">TODAY'S FOCUS</div><h2 style="margin-top:12px">Plan • Prioritize • Execute</h2><p id="today"></p><p class="note">This dashboard stores your task list in this browser on this device.</p></div></section>
+<section class="grid">
+<article class="card wide"><div class="card-head"><h2>Mission task list</h2><span class="tag">Editable</span></div><p>Add tasks and check them off as you go.</p><div id="tasks"></div><form class="task-entry" id="taskForm"><input id="taskInput" maxlength="100" placeholder="Add a task…" aria-label="New task" required><button type="submit">Add task</button></form></article>
+<article class="card"><div class="card-head"><h2>Daily briefing</h2><span class="tag">Briefing</span></div><p>Use this space to review your day before you get started.</p><ul><li>Check your top priorities</li><li>Review school and project deadlines</li><li>Check messages that need a reply</li><li>Choose one important next step</li></ul><p class="note">A scheduled briefing is separate from this website.</p></article>
+<article class="card"><h2>School operations</h2><p>Keep assignments, study sessions, and due dates organized.</p><div class="links"><a href="#tasks">View tasks</a><a href="https://classroom.google.com/" target="_blank" rel="noopener">Google Classroom ↗</a></div></article>
+<article class="card"><h2>Business operations</h2><p>Track project ideas, client follow-ups, and next actions.</p><ul><li>Capture new ideas</li><li>Set a clear next action</li><li>Review progress weekly</li></ul></article>
+<article class="card"><h2>Show studio</h2><p>Organize research, episode topics, outlines, and scripts.</p><ul><li>Research a topic</li><li>Build an episode outline</li><li>Draft and review the script</li></ul></article>
+<article class="card wide"><div class="card-head"><h2>Email approval desk</h2><span class="tag">Approval required</span></div><p>Captain Kirk can help summarize messages and prepare reply drafts. Review every message before it is sent.</p><div class="rule"><strong>Draft first.</strong><p>Check the recipient, subject, and full message.</p></div><div class="rule"><strong>Approve before sending.</strong><p>No email should be sent without your explicit approval.</p></div><p class="note">This panel is a planning aid only; it is not connected to Gmail.</p></article>
+<article class="card"><h2>Captain Kirk's rules</h2><div class="rule">Ask before external changes or purchases.</div><div class="rule">Never delete or forward email without approval.</div><div class="rule">Verify work before reporting it complete.</div><div class="rule">Protect private information.</div></article>
+<article class="card full"><h2>Weekly review</h2><p>At the end of the week, review what is complete, what needs attention, and what should happen next.</p><div class="links"><a href="#tasks">Review mission tasks ↑</a><a href="https://github.com/xcrayphotography-dotcom/captain-kirk" target="_blank" rel="noopener">Website source on GitHub ↗</a></div></article>
+</section>
+</main>
+<footer>Captain Kirk Dashboard • Demo version. Not connected to live email, calendar, or task services. Avoid adding private or sensitive information to this website.</footer>
+<script>
+const dateText = new Intl.DateTimeFormat(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'}).format(new Date());
+document.getElementById('today').textContent = dateText;
+const KEY='captainKirkTasksV1';
+let tasks=[];
+try{tasks=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(tasks))tasks=[]}catch{tasks=[]}
+function save(){localStorage.setItem(KEY,JSON.stringify(tasks));render()}
+function render(){const root=document.getElementById('tasks');root.replaceChildren();if(!tasks.length){const p=document.createElement('p');p.textContent='No tasks yet. Add your first mission above.';root.append(p);return}
+tasks.forEach((task,index)=>{const row=document.createElement('label');row.className='task'+(task.done?' done':'');const check=document.createElement('input');check.type='checkbox';check.checked=!!task.done;check.addEventListener('change',()=>{tasks[index].done=check.checked;save()});const span=document.createElement('span');span.textContent=task.text;row.append(check,span);root.append(row)})}
+document.getElementById('taskForm').addEventListener('submit',event=>{event.preventDefault();const input=document.getElementById('taskInput');const text=input.value.trim();if(!text)return;tasks.push({text,done:false});input.value='';save()});
+render();
+</script>
+</body>
+</html>
